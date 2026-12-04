@@ -51,6 +51,10 @@ A's polynomial t² − 52t + 1 does not appear in every minus block. It appears 
 - The real map's plus-part ratio is not 2:1, and neither spectrum is a Masur–Veech average. Those averages stay open.
 - χ_D is χ_A(−t), not χ_A. The tautological exponent is 1 only after taking absolute values.
 
+## Exact plus ratio 2 from an extra cusp
+
+`ExactPlusRatio.lean` certifies one pseudo-Anosov on `cat_10_11.json` entry 5 whose plus absolute eigenvalues are `(2+√3)^2` and `2+√3`. The plus-exponent ratio is exactly 2. The element is the product of three Prym-preserving cusp parabolics (widths 3, 4, and 5), not a word in the horizontal and vertical multitwists alone. Its derivative is `[[159, 88], [56, 31]]`, trace 190. The plus polynomial is `(t^2 - 14t + 1)(t^2 + 4t + 1)`, a sign-mixed form of the old toy polynomial. The minus polynomial is `(t^2 - 190t + 1)(t^2 + 1)`. There is no eigenvalue ±1, and 190 is a simple top absolute trace.
+
 ## Build
 
 ```
