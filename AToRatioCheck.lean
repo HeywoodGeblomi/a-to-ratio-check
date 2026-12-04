@@ -9,13 +9,17 @@ Matrices are the stored ones from `data/kz_along_A.json`
 Encoding as in a-to-ratio-lean/Statement.lean: a + b√3 is `⟨a, b⟩`;
 polynomials are integer coefficient lists, lowest degree first.
 
-Result certified below:
+Result certified below, for these stored matrices only:
   * M_plus eigenvalues are −r, −r⁻¹, −s, −s⁻¹ with r = 7+4√3, s = 2+√3, and r = s².
   * ρ(A) = 26+15√3 = s³.
-  * Hence log|eig|/log ρ(A) = (2/3, 1/3, −1/3, −2/3), NOT (1, 1/2, −1/2, −1).
-  * (1, 1/2, −1/2, −1) is the spectrum normalized by the top growth of M_plus itself.
+  * Hence, as a calculation about this toy pair, log|eig|/log ρ(A) = (2/3, 1/3, −1/3, −2/3).
+  * (1, 1/2, −1/2, −1) is the same spectrum normalized by the top growth of M_plus.
 The log step is not formalized (core has no reals/logs); the algebraic inputs
 r = s² and ρ = s³ are, and the log ratios follow from them.
+
+This 2:1 ratio is not a theorem about a translation surface. M_plus is the
+two-torus toy model; see RealPrymCheck.lean for a square-tiled Prym origami
+whose plus-part ratio is not 2:1.
 -/
 
 structure Z3 where

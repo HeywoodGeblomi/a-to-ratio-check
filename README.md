@@ -14,16 +14,42 @@ A standalone, core-only Lean 4 check of the stored matrices from `data/kz_along_
 - `blocks`, `reordered_same_charpoly`: in basis order (c0, c2, c1, c3), M_plus is block diagonal with block polynomials t² + 14t + 1 and t² + 4t + 1.
 - `symplectic_dets`: det 1 for A and both blocks.
 
-## What follows, but is not formalized
+## Toy-model arithmetic, not a surface
 
-From r = s² and ρ = s³, log|eigenvalue| / log ρ(A) = (2/3, 1/3, −1/3, −2/3).
+From r = s² and ρ = s³, the eigenvalues of this stored `M_plus` satisfy
+log|eigenvalue| / log ρ(A) = (2/3, 1/3, −1/3, −2/3).
 The stored `raw_lyapunov = [1, 1/2, −1/2, −1]` is the same spectrum normalized by log r, the top growth of M_plus itself.
-The 2:1 ratio holds under either normalization. The log step needs reals and logarithms, so it would need Mathlib or a stated log axiom.
+That 2:1 ratio is a calculation about the toy matrices above. It is not backed by a real translation surface.
+`square_tiled/RESULTS.md` in [prym-direction-check](https://github.com/HeywoodGeblomi/prym-direction-check) records why: the word twists one cylinder at a time on two separate square tori, and the twist signs do not match the derivative.
+The log step needs reals and logarithms, so it is not a Lean theorem.
+
+## Real square-tiled Prym
+
+Recomputed from [prym-direction-check](https://github.com/HeywoodGeblomi/prym-direction-check) at `02f25dfa`, folder `square_tiled` (105 origamis in `cat_*_11.json`, the family searched by `home_search.py`).
+
+The H-first alternating words in that script (lengths 2, 4, 6 and its k-ranges) give 44 maps with |trace| 52, on 11 origamis. The same bounds starting with V give 44 further derivatives. Together these are 88 distinct pairs (origami, derivative). None of the 44 H-first maps has plus characteristic polynomial (t² + 14t + 1)(t² + 4t + 1).
+
+A's polynomial t² − 52t + 1 does not appear in every minus block. It appears for the 16 H-first maps with trace +52, always multiplied by (t − 1)², and those plus blocks are (t − 1)²(t² − 20t + 1) or (t − 1)²(t² − 4t + 1). The other 28 H-first maps have trace −52, so the minus factor is t² + 52t + 1 = χ_A(−t). On the clean origamis below, every multitwist word has trace ≡ 2 (mod 3), while 52 ≡ 1 (mod 3), so χ_A itself is unreachable in that parabolic group.
+
+`RealPrymCheck.lean` certifies one clean pseudo-Anosov map, with no eigenvalue ±1 and a square-free splitting.
+
+- Origami: `square_tiled/cat_14_11.json`, entry 13 (index 64 in the sorted concatenation of the catalogs). 14 squares, stratum H(6), genus 4.
+- Permutations: `r = [2,1,11,12,4,5,6,7,8,9,3,0,10,13]`, `u = [1,4,8,0,7,6,12,9,13,3,10,11,2,5]`, `sigma = [12,6,3,2,5,4,1,13,9,8,11,10,0,7]`.
+- Cylinder-width lcms: horizontal 3, vertical 6. Word `(H,+3), (V,+1)` in the script's left-to-right product.
+- Derivative `D = [[-53, 9], [-6, 1]]`, trace −52, determinant 1. Hyperbolic, so the affine map is pseudo-Anosov. χ_D(t) = t² + 52t + 1, with roots −ρ and −ρ⁻¹, ρ = 26 + 15√3 = (2 + √3)³.
+- Absolute homology is 8×8. The Prym involution splits it into minus (columns 0–3 of `P`) and plus (columns 4–7). The period map is −14 times the identity on the first minus plane and zero on the other six columns, so that plane is the tautological plane and it lies in H¹⁻.
+- Minus characteristic polynomial: (t² + 52t + 1)(t² + 10t + 1).
+- Plus characteristic polynomial: (t² + 34t + 1)(t² + 16t + 1).
+- Absolute eigenvalues, the roots greater than 1: ρ = 26 + 15√3, then 17 + 12√2, 8 + 3√7, and 5 + 2√6. These sit in ℚ(√3), ℚ(√2), ℚ(√7), and ℚ(√6). No one of them is an integer power of another.
+- Plus-part exponents normalized by log ρ are log(17 + 12√2) / log ρ ≈ 0.8923328418 and log(8 + 3√7) / log ρ ≈ 0.7007714242. Their ratio is about 1.273, not 2. This is not the toy ratio [2/3, 1/3].
+
+`P` satisfies `P · Adj = -784 I`, so it is invertible over ℚ and `M P = P Block` is a genuine splitting. Lean decides that identity, the block characteristic polynomials, the eigenpairs, and ρ = (2 + √3)³. It does not formalize real logarithms, and it does not re-prove that similar matrices have the same characteristic polynomial. The exponent comparison uses that λ ↦ λ + 1/λ is increasing for λ > 1, which is the same kind of real step the toy file leaves unformalized.
 
 ## What is not claimed
 
 - A and M_plus share no eigenvalues (gcd of their characteristic polynomials is 1), so A is not a sub-action of M_plus. The link is only ρ(A) = s³.
-- Nothing here bears on the Masur–Veech average of the Lyapunov exponents, which stays open.
+- The real map's plus-part ratio is not 2:1, and neither spectrum is a Masur–Veech average. Those averages stay open.
+- χ_D is χ_A(−t), not χ_A. The tautological exponent is 1 only after taking absolute values.
 
 ## Build
 
