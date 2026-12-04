@@ -309,6 +309,116 @@ theorem eigenpairs :
     mulVec 3 BlockNeg4 vNeg4 = smulZ 3 (zneg s) vNeg4 ∧
     v14 ≠ [zzero, zzero] ∧ vNeg4 ≠ [zzero, zzero] := by decide
 
+/-!
+## Geometric basis and intersection form
+
+`scripts/verify_affine_homology.py` rebuilds these maps from the square gluings.
+`MGeom`, `PGeom`, and `C0Geom`/`C1Geom`/`C2Geom` are the actions in that basis.
+The columns of `QBasis` are the same basis written in the coordinates above, so
+`stored * QBasis = QBasis * geometric`. `Intersect` is the algebraic intersection
+form transported to the stored basis. It is skew and unimodular
+(`Intersect * IntersectInv = I`), and `M`, the Prym involution, and the three
+cusps preserve it.
+-/
+
+def MGeom : IMat := [
+  [29, 96, 34, 96, 68, 17, 6, 17],
+  [16, 51, 16, 44, 35, 6, 0, 12],
+  [34, 96, 29, 96, 74, 17, -6, 17],
+  [16, 44, 16, 51, 35, 12, 0, 6],
+  [11, 34, 11, 34, 25, 6, 0, 6],
+  [6, 12, 6, 20, 12, 7, 0, 0],
+  [5, 17, 6, 17, 12, 3, 1, 3],
+  [6, 20, 6, 12, 12, 0, 0, 7]
+]
+def PGeom : IMat := [
+  [0, 0, -1, 0, 0, 0, 0, 0],
+  [0, 0, 0, -1, 0, 0, 0, 0],
+  [-1, 0, 0, 0, 0, 0, 0, 0],
+  [0, -1, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, -1, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, -1],
+  [0, 0, 0, 0, -1, 0, 1, 0],
+  [0, 0, 0, 0, 0, -1, 0, 0]
+]
+def C0Geom : IMat := [
+  [1, 0, 0, 0, 0, 0, 6, 0],
+  [0, 1, 0, 0, 1, 0, 0, 1],
+  [0, 0, 1, 0, 6, 0, -6, 0],
+  [0, 0, 0, 1, 1, 1, 0, 0],
+  [0, 0, 0, 0, 1, 0, 0, 0],
+  [0, 0, 0, 0, 0, 1, 0, 0],
+  [0, 0, 0, 0, 0, 0, 1, 0],
+  [0, 0, 0, 0, 0, 0, 0, 1]
+]
+def C1Geom : IMat := [
+  [1, 0, 0, 0, 0, 0, 0, 0],
+  [0, 1, 0, 0, 0, 0, 0, 0],
+  [0, 0, 1, 0, 0, 0, 0, 0],
+  [0, 0, 0, 1, 0, 0, 0, 0],
+  [-1, -2, -1, -2, 1, 0, 0, 0],
+  [0, 0, 0, -4, 0, 1, 0, 0],
+  [-1, -1, 0, -1, 0, 0, 1, 0],
+  [0, -4, 0, 0, 0, 0, 0, 1]
+]
+def C2Geom : IMat := [
+  [3, 6, 2, 6, 4, 1, 0, 1],
+  [1, 5, 1, 2, 2, 0, 0, 1],
+  [2, 6, 3, 6, 4, 1, 0, 1],
+  [1, 2, 1, 5, 2, 1, 0, 0],
+  [-4, -12, -4, -12, -7, -2, 0, -2],
+  [-2, -4, -2, -8, -4, -1, 0, 0],
+  [-2, -6, -2, -6, -4, -1, 1, -1],
+  [-2, -8, -2, -4, -4, 0, 0, -1]
+]
+def QBasis : IMat := [
+  [0, 1, 1, 1, 0, 0, 0, 0],
+  [1, 1, 0, 1, 1, 0, 0, 1],
+  [0, 1, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 1, 0, 0, 0, 0],
+  [0, 0, 0, 0, 1, 1, 0, 0],
+  [0, 0, 0, 0, 1, 0, 0, 1],
+  [0, 0, 0, 0, 0, 0, 1, 0],
+  [0, 0, 0, 0, 1, 0, -1, 0]
+]
+/-- Algebraic intersection form in the stored basis. -/
+def Intersect : IMat := [
+  [0, 0, 0, 0, 0, 0, 0, 1],
+  [0, 0, 0, 0, 0, 0, 1, 0],
+  [0, 0, 0, 0, 0, 1, -1, -1],
+  [0, 0, 0, 0, 1, 0, -1, -1],
+  [0, 0, 0, -1, 0, 0, 0, 0],
+  [0, 0, -1, 0, 0, 0, -1, 0],
+  [0, -1, 1, 1, 0, 1, 0, 0],
+  [-1, 0, 1, 1, 0, 0, 0, 0]
+]
+def IntersectInv : IMat := [
+  [0, -1, 0, 0, -1, -1, 0, -1],
+  [1, 0, 1, 0, -1, -1, -1, 0],
+  [0, -1, 0, 0, 0, -1, 0, 0],
+  [0, 0, 0, 0, -1, 0, 0, 0],
+  [1, 1, 0, 1, 0, 0, 0, 0],
+  [1, 1, 1, 0, 0, 0, 0, 0],
+  [0, 1, 0, 0, 0, 0, 0, 0],
+  [1, 0, 0, 0, 0, 0, 0, 0]
+]
+
+theorem basis_change :
+    mul M QBasis = mul QBasis MGeom ∧
+    mul Prym QBasis = mul QBasis PGeom ∧
+    mul C0 QBasis = mul QBasis C0Geom ∧
+    mul C1 QBasis = mul QBasis C1Geom ∧
+    mul C2 QBasis = mul QBasis C2Geom := by decide
+
+theorem intersection_form :
+    transposeN 8 Intersect = smulInt (-1) Intersect ∧
+    mul Intersect IntersectInv = I8 ∧
+    mul (transposeN 8 M) (mul Intersect M) = Intersect ∧
+    mul (transposeN 8 Prym) (mul Intersect Prym) = Intersect ∧
+    mul (transposeN 8 C0) (mul Intersect C0) = Intersect ∧
+    mul (transposeN 8 C1) (mul Intersect C1) = Intersect ∧
+    mul (transposeN 8 C2) (mul Intersect C2) = Intersect := by decide
+
 #print axioms word_product
 #print axioms cusp_inverse
 #print axioms derivative_word
@@ -331,5 +441,7 @@ theorem eigenpairs :
 #print axioms trace_dominance
 #print axioms power_of_s
 #print axioms eigenpairs
+#print axioms basis_change
+#print axioms intersection_form
 
 
