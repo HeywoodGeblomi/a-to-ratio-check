@@ -1,0 +1,5 @@
+name = "AToRatioCheck"
+defaultTargets = ["AToRatioCheck"]
+
+[[lean_lib]]
+name = "AToRatioCheck"
