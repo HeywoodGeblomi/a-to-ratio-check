@@ -1,6 +1,6 @@
 # a-to-ratio-check
 
-> **Folded and archived.** This repository has been folded into [HeywoodGeblomi/teichmuller-computational-notes](https://github.com/HeywoodGeblomi/teichmuller-computational-notes), which is now the front door for this work. This repository is archived (read-only) and kept as the record; nothing in it was deleted or changed apart from this note.
+> **Folded and archived.** This repository has been folded into [HeywoodGeblomi/teichmuller-computational-notes](https://github.com/HeywoodGeblomi/teichmuller-computational-notes), which is now the front door for this work. This repository is archived (read-only) and kept as the record; nothing in it was deleted. Apart from this note, the only later change is the merge of PR #2 (the catalog sweep and `PrymPartnerCheck.lean`).
 
 A standalone, core-only Lean 4 check of the stored matrices from `data/kz_along_A.json` in
 [omega-ed6-h1plus-measure](https://github.com/HeywoodGeblomi/omega-ed6-h1plus-measure) at `b7c4a7a`.
@@ -62,7 +62,7 @@ Target (a), (t² + 34t + 1)(t² + 16t + 1), occurs on two origamis only:
 
 No other origami produces target (a), even as a higher power.
 
-Target (b), (t² + 14t + 1)(t² + 4t + 1), does not occur. Not as written, not after t ↦ −t, and not as the absolute-trace pair {14, 4}. What does occur, on four other origamis, is a same-field power relation: both plus absolute traces lie in the sequence 4, 14, 52, 194, 724, 2702, … of powers of 2 + √3, but the two exponents are equal, or are 4 and 5, never 1 and 2.
+Target (b), (t² + 14t + 1)(t² + 4t + 1), does not occur inside this word bound. Not as written, not after t ↦ −t, and not as the absolute-trace pair {14, 4}. What does occur, on four other origamis, is a same-field power relation: both plus absolute traces lie in the sequence 4, 14, 52, 194, 724, 2702, … of powers of 2 + √3, but the two exponents are equal, or are 4 and 5, never 1 and 2. Outside this bound, `ExactPlusRatio.lean` (below) certifies a word in three cusp parabolics on `cat_10_11.json` entry 5 with plus polynomial (t² − 14t + 1)(t² + 4t + 1), whose absolute traces are 14 and 4, ratio exactly 2.
 
 | file | entry | maps | derivative trace | plus absolute traces | powers of 2+√3 |
 |---|---|---|---|---|---|
