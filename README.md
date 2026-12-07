@@ -1,5 +1,7 @@
 # a-to-ratio-check
 
+> **Folded and archived.** This repository has been folded into [HeywoodGeblomi/teichmuller-computational-notes](https://github.com/HeywoodGeblomi/teichmuller-computational-notes), which is now the front door for this work. This repository is archived (read-only) and kept as the record; nothing in it was deleted or changed apart from this note.
+
 A standalone, core-only Lean 4 check of the stored matrices from `data/kz_along_A.json` in
 [omega-ed6-h1plus-measure](https://github.com/HeywoodGeblomi/omega-ed6-h1plus-measure) at `b7c4a7a`.
 
