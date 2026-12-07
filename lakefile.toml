@@ -1,5 +1,5 @@
 name = "AToRatioCheck"
-defaultTargets = ["AToRatioCheck", "RealPrymCheck", "ExactPlusRatio"]
+defaultTargets = ["AToRatioCheck", "RealPrymCheck", "ExactPlusRatio", "PrymPartnerCheck"]
 
 [[lean_lib]]
 name = "AToRatioCheck"
@@ -9,3 +9,6 @@ name = "RealPrymCheck"
 
 [[lean_lib]]
 name = "ExactPlusRatio"
+
+[[lean_lib]]
+name = "PrymPartnerCheck"

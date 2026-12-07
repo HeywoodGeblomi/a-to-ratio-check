@@ -47,6 +47,41 @@ A's polynomial t² − 52t + 1 does not appear in every minus block. It appears 
 
 `P` satisfies `P · Adj = -784 I`, so it is invertible over ℚ and `M P = P Block` is a genuine splitting. Lean decides that identity, the block characteristic polynomials, the eigenpairs, and ρ = (2 + √3)³. It does not formalize real logarithms, and it does not re-prove that similar matrices have the same characteristic polynomial. The exponent comparison uses that λ ↦ λ + 1/λ is increasing for λ > 1, which is the same kind of real step the toy file leaves unformalized.
 
+## Sweep of every catalog entry
+
+`sweep/square_tiled_sweep.py` enumerates every origami in `cat_8_11.json`, `cat_10_11.json`, `cat_12_11.json`, `cat_14_11.json`, and `cat_16_11.json` (105 surfaces). Every one is stratum H(6). There is no other stratum in those files.
+
+The word bound is exactly `home_search.py`, both orientations, with no trace cutoff: alternating words of length 2 and 4 with each exponent in {±1,±2,±3,±4}, and length 6 with each exponent in {±1,±2}. That is 8,256 words per orientation and 1,733,760 words in total. Inside this finite set every derivative has determinant 1 and absolute trace greater than 2, so none were skipped as non-pseudo-Anosov. All 1,733,760 homology matrices are distinct. Each one has the derivative's characteristic polynomial as a simple factor of the minus block, and that factor is the unique largest absolute trace, so none were skipped as degenerate. Of these, 99,072 have a plus block that is a reciprocal quartic irreducible over ℤ; the rest split into two integer quadratics. Grouped counts are in `sweep/summary.json`.
+
+A match is an equal plus polynomial, the same polynomial after t ↦ −t, or a pair of absolute traces in the power sequences of the target units (trace recurrence T_{k+1} = T·T_k − T_{k−1}).
+
+Target (a), (t² + 34t + 1)(t² + 16t + 1), occurs on two origamis only:
+
+- `cat_14_11.json` entry 13 (the map already certified in `RealPrymCheck.lean`): 8 matrices of trace −52 with that plus polynomial, and 8 of trace 2702 whose plus traces are 1154 and 254, the squares of 17 + 12√2 and 8 + 3√7. The normalized exponents are again about 0.8923 and 0.7008.
+- `cat_14_11.json` entry 15: the same two plus polynomials, again 8 matrices of trace −52 and 8 of trace 2702. Its cylinder type is the horizontal/vertical swap of entry 13's, with different stored permutations. `PrymPartnerCheck.lean` certifies the trace −52 word `(H,+1),(V,+3)`, derivative `[[-53, 6], [-9, 1]]`. The splitting is square-free, has no eigenvalue ±1, and the top absolute trace 52 is simple.
+
+No other origami produces target (a), even as a higher power.
+
+Target (b), (t² + 14t + 1)(t² + 4t + 1), does not occur. Not as written, not after t ↦ −t, and not as the absolute-trace pair {14, 4}. What does occur, on four other origamis, is a same-field power relation: both plus absolute traces lie in the sequence 4, 14, 52, 194, 724, 2702, … of powers of 2 + √3, but the two exponents are equal, or are 4 and 5, never 1 and 2.
+
+| file | entry | maps | derivative trace | plus absolute traces | powers of 2+√3 |
+|---|---|---|---|---|---|
+| cat_10_11.json | 5 | 48 | −6346 | 724, 194 | 5 and 4 |
+| cat_10_11.json | 19 | 48 | −6346 | 724, 194 | 5 and 4 |
+| cat_12_11.json | 19 | 8 | −30 | 14, 14 | 2 and 2 |
+| cat_12_11.json | 19 | 40 | 770 or 898 | 194, 194 | 4 and 4 |
+| cat_12_11.json | 19 | 8 | −26910 | 2702, 2702 | 6 and 6 |
+| cat_8_11.json | 6 | 8 | −16 | 4, 4 | 1 and 1 |
+| cat_8_11.json | 6 | 32 | 38, 254, or 578 | 14, 14 | 2 and 2 |
+| cat_8_11.json | 6 | 104 | −376, −484, −1564, or −4048 | 52, 52 | 3 and 3 |
+| cat_8_11.json | 6 | 36 | 1442 or 3602 | 194, 194 | 4 and 4 |
+| cat_8_11.json | 6 | 48 | −22048 | 724, 724 | 5 and 5 |
+| cat_8_11.json | 6 | 4 | 54758 | 2702, 2702 | 6 and 6 |
+
+The pairs with equal powers are squares of one quadratic, so they are not square-free. The 48 + 48 maps with traces 724 and 194 are square-free, have no eigenvalue ±1, and have simple top eigenvalue 6346. Their plus-exponent ratio is 5/4, not 2.
+
+The closest plus blocks to the toy exponent pair (2/3, 1/3) that are not a match have distance about 0.0233. One of them, on `cat_10_11.json` entry 5 with derivative trace −2158, has plus polynomial (t² + 142t + 1)(t² + 14t + 1) and normalized exponents about 0.6455 and 0.3431. Only one factor is a power of 2 + √3.
+
 ## What is not claimed
 
 - A and M_plus share no eigenvalues (gcd of their characteristic polynomials is 1), so A is not a sub-action of M_plus. The link is only ρ(A) = s³.
