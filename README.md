@@ -1,5 +1,7 @@
 # a-to-ratio-check
 
+> **Folded and archived.** This repository has been folded into [HeywoodGeblomi/teichmuller-computational-notes](https://github.com/HeywoodGeblomi/teichmuller-computational-notes), which is now the front door for this work. This repository is archived (read-only) and kept as the record; nothing in it was deleted or changed apart from this note.
+
 A standalone, core-only Lean 4 check of the stored matrices from `data/kz_along_A.json` in
 [omega-ed6-h1plus-measure](https://github.com/HeywoodGeblomi/omega-ed6-h1plus-measure) at `b7c4a7a`.
 
@@ -85,6 +87,24 @@ The closest plus blocks to the toy exponent pair (2/3, 1/3) that are not a match
 - A and M_plus share no eigenvalues (gcd of their characteristic polynomials is 1), so A is not a sub-action of M_plus. The link is only ρ(A) = s³.
 - The real map's plus-part ratio is not 2:1, and neither spectrum is a Masur–Veech average. Those averages stay open.
 - χ_D is χ_A(−t), not χ_A. The tautological exponent is 1 only after taking absolute values.
+
+## Exact plus ratio 2 from an extra cusp
+
+`ExactPlusRatio.lean` certifies one pseudo-Anosov on `cat_10_11.json` entry 5 (0-based) whose plus absolute eigenvalues are `(2+√3)^2` and `2+√3`. The plus-exponent ratio is exactly 2. The element is the product of three Prym-preserving cusp parabolics (widths 3, 4, and 5), not a word in the horizontal and vertical multitwists alone. Its derivative is `[[159, 88], [56, 31]]`, trace 190. The plus polynomial is `(t^2 - 14t + 1)(t^2 + 4t + 1)`, a sign-mixed form of the old toy polynomial. The minus polynomial is `(t^2 - 190t + 1)(t^2 + 1)`. There is no eigenvalue ±1, and 190 is a simple top absolute trace.
+
+## Independent geometric check
+
+`scripts/verify_affine_homology.py` rebuilds the action on absolute homology from the square gluings. It does not use cylinder multitwists. Horizontal and vertical edges of the squares give a cell complex; H₁ is the integer cycle lattice of the dual graph on the squares, modulo the contractible loops around the vertices, together with the algebraic intersection form (determinant 1). An affine automorphism with a given derivative in SL(2,ℤ) is a lift of that linear map through the torus cover. Pushing a basis of cycles forward along the lift is the induced map on H₁.
+
+On this origami the derivative-I automorphism group is trivial, so each derivative that occurs has one affine map. The three cusps and the derivative `[[159, 88], [56, 31]]` each occur once. The word `C0 C1 C2^{-1}` is that unique map of derivative `D`. Its plus characteristic polynomial is `(t^2 - 14t + 1)(t^2 + 4t + 1)` and its minus characteristic polynomial is `(t^2 - 190t + 1)(t^2 + 1)`. The Prym involution is the unique affine map of derivative `-I`. It has Lefschetz number 2, commutes with the word, and acts by `-1` on holonomy, so the tautological plane sits in the minus summand.
+
+The stored matrices are the same maps in another basis. `QBasis` in `ExactPlusRatio.lean` lies in GL(8,ℤ) and satisfies `stored * QBasis = QBasis * geometric` for `M`, the Prym involution, and the three cusps. `Intersect` is the intersection form in the stored basis. Lean checks that `Intersect` is skew, that `Intersect * IntersectInv = I`, and that `M`, the Prym involution, and the three cusps preserve `Intersect`.
+
+The opposite derivative `-D` is also realized by one affine map. It has the same plus polynomial, hence the same exact ratio 2, and minus polynomial `(t^2 + 190t + 1)(t^2 + 1)`. The stored word is the `+D` map.
+
+```
+python3 scripts/verify_affine_homology.py
+```
 
 ## Build
 
